@@ -125,7 +125,7 @@ struct VarCleanView: View {
                 Task { await deleteselected() }
             }
         } message: {
-            Text("删除 \(selectedcount) 个匹配路径\(selectedcount == 1 ? "" : "s")?")
+            Text("删除 \(selectedcount) 个匹配路径？")
         }
     }
 
@@ -153,7 +153,7 @@ struct VarCleanView: View {
             statusmsg = nil
         } else {
             let matchcount = groups.reduce(0) { $0 + $1.items.count }
-            statusmsg = "Found \(matchcount) matched path\(matchcount == 1 ? "" : "s")."
+            statusmsg = "找到 \(matchcount) 个匹配路径。"
         }
     }
 
@@ -185,9 +185,9 @@ struct VarCleanView: View {
         }
 
         if failures.isEmpty {
-            statusmsg = "已删除 \(deletedcount) 个路径\(deletedcount == 1 ? "" : "s")."
+            statusmsg = "已删除 \(deletedcount) 个路径。"
         } else {
-            statusmsg = "已删除 \(deletedcount) 个路径\(deletedcount == 1 ? "" : "s"），失败 \(failures.count) 个。"
+            statusmsg = "已删除 \(deletedcount) 个路径，失败 \(failures.count) 个。"
         }
 
         await refresh()
