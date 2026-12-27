@@ -23,7 +23,7 @@ public struct LicenseView: View {
                     }
                 }
             }
-            .navigationTitle("Licenses")
+            .navigationTitle("许可证")
         }
         .onAppear {
             licenseDict = getLicenseDict()
@@ -50,7 +50,7 @@ public struct LicenseDetailsView: View {
                             Button(action: {
                                 UIPasteboard.general.string = licenseText
                             }) {
-                                Label("Copy to Clipboard", systemImage: "doc.on.doc")
+                                Label("拷贝到剪贴板", systemImage: "doc.on.doc")
                             }
                         }
                 }

@@ -31,32 +31,32 @@ struct RemoteView: View {
     var body: some View {
         List {
             Section {
-                TextField("Date format (e.g. HH:mm)", text: $statusBarTimeFormat)
+                TextField("日期格式（例如 HH:mm）", text: $statusBarTimeFormat)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
 
                 Button {
-                    run("Status Bar Time Format") {
+                    run("状态栏时间格式") {
                         status_bar_time_format(mgr.sbProc, statusBarTimeFormat)
                         return "status_bar_time_format() done"
                     }
                 } label: {
-                    Text("Apply")
+                    Text("应用")
                 }
             } header: {
-                Text("Status Bar Time Format")
+                Text("状态栏时间格式")
             } footer: {
-                Text("The text automatically updates every MINUTE")
+                Text("文本每分钟自动更新")
             }
 
             Section {
                 Button {
-                    run("Hide Icon Labels") {
+                    run("隐藏图标标签") {
                         let hidden = hide_icon_labels(mgr.sbProc)
                         return "hide_icon_labels() -> \(hidden)"
                     }
                 } label: {
-                    Text("Hide Icon Labels")
+                    Text("隐藏图标标签")
                 }
             } header: {
                 Text("SpringBoard")
@@ -65,7 +65,7 @@ struct RemoteView: View {
             Section {
                 Stepper(value: $hsColumns, in: 1...10) {
                     HStack {
-                        Text("Home screen columns")
+                        Text("主屏幕列数")
                         Spacer()
                         Text("\(hsColumns)")
                             .foregroundColor(.secondary)
@@ -75,7 +75,7 @@ struct RemoteView: View {
                 
                 Stepper(value: $hsRows, in: 1...10) {
                     HStack {
-                        Text("Home screen rows")
+                        Text("主屏幕行数")
                         Spacer()
                         Text("\(hsRows)")
                             .foregroundColor(.secondary)
@@ -84,20 +84,20 @@ struct RemoteView: View {
                 }
 
                 Button {
-                    run("Patch Home Screen Grid \(hsColumns)x\(hsRows)") {
+                    run("修补主屏幕网格 \(hsColumns)x\(hsRows)") {
                         return patch_homescreen_grid(mgr.sbProc, Int32(hsColumns), Int32(hsRows))
                             ? "patch_homescreen_grid(\(hsColumns), \(hsRows)) -> ok"
                             : "patch_homescreen_grid(\(hsColumns), \(hsRows)) -> failed"
                     }
                 } label: {
-                    Text("Apply Home Screen Grid")
+                    Text("应用主屏幕网格")
                 }
             }
 
             Section {
                 Stepper(value: $columns, in: 1...dockMaxColumns) {
                     HStack {
-                        Text("Dock columns")
+                        Text("Dock 列数")
                         Spacer()
                         Text("\(columns)")
                             .foregroundColor(.secondary)
@@ -111,87 +111,87 @@ struct RemoteView: View {
                 }
 
                 Button {
-                    run("Apply Dock Columns=\(columns)") {
+                    run("应用 Dock 列数=\(columns)") {
                         let result = set_dock_icon_count(mgr.sbProc, Int32(columns))
                         return result == 0
                             ? "set_dock_icon_count(\(columns)) -> ok"
                             : "set_dock_icon_count(\(columns)) -> failed (\(result))"
                     }
                 } label: {
-                    Text("Apply Dock Columns")
+                    Text("应用 Dock 列数")
                 }
             }
 
             Section {
                 Button {
-                    run("Enable Upside Down") {
+                    run("启用倒置") {
                         let result = enable_upside_down(mgr.sbProc)
                         return result == 0
                             ? "enable_upside_down() -> ok"
                             : "enable_upside_down() -> failed (\(result))"
                     }
                 } label: {
-                    Text("Enable Upside Down")
+                    Text("启用倒置")
                 }
             }
 
             Section {
                 Button {
-                    run("Enable Floating Dock") {
+                    run("启用浮动 Dock") {
                         let result = enable_floating_dock(mgr.sbProc)
                         return result == 0
                             ? "enable_floating_dock() -> ok"
                             : "enable_floating_dock() -> failed (\(result))"
                     }
                 } label: {
-                    Text("Enable Floating Dock")
+                    Text("启用浮动 Dock")
                 }
                 
                 Button {
-                    run("Enable Grid App Switcher") {
+                    run("启用网格 App 切换器") {
                         let result = enable_grid_app_switcher(mgr.sbProc)
                         return result == 0
                             ? "enable_grid_app_switcher() -> ok"
                             : "enable_grid_app_switcher() -> failed (\(result))"
                     }
                 } label: {
-                    Text("Enable Grid App Switcher (Broken animation)")
+                    Text("启用网格 App 切换器（动画损坏）")
                 }
                 
                 Button {
-                    run("Enable UIKit Debug Overlay") {
+                    run("启用 UIKit 调试叠加层") {
                         let result = enable_debug_overlay(mgr.sbProc)
                         return result == 0
                             ? "enable_debug_overlay() -> ok"
                             : "enable_debug_overlay() -> failed (\(result))"
                     }
                 } label: {
-                    Text("Enable UIKit Debug Overlay")
+                    Text("启用 UIKit 调试叠加层")
                 }
 
                 /*
                 Button {
                     togglefreakydog()
                 } label: {
-                    Text(freakyrunning ? "Stop Freaky Dog Overlay" : "Start Freaky Dog Overlay")
+                    Text(freakyrunning ? "停止 Freaky Dog 叠加层" : "启动 Freaky Dog 叠加层")
                 }
                 */
             } footer: {
-                Text("To use UIKit Debug Overlay, double tap the status bar.")
+                Text("要使用 UIKit 调试覆盖层，请双击状态栏。")
             }
             
             Section {
-                Picker("Performance HUD", selection: $performanceHUD) {
-                    Text("Off").tag(-1)
-                    Text("Basic").tag(0)
-                    Text("Backdrops").tag(1)
-                    Text("Particles").tag(2)
-                    Text("Full").tag(3)
-                    Text("Power").tag(5)
+                Picker("性能 HUD", selection: $performanceHUD) {
+                    Text("关闭").tag(-1)
+                    Text("基础").tag(0)
+                    Text("背景层").tag(1)
+                    Text("粒子").tag(2)
+                    Text("完整").tag(3)
+                    Text("功耗").tag(5)
                     Text("EDR").tag(7)
-                    Text("Glitches").tag(8)
-                    Text("GPU Time").tag(9)
-                    Text("Memory Bandwidth").tag(10)
+                    Text("花屏特效").tag(8)
+                    Text("GPU 时间").tag(9)
+                    Text("内存带宽").tag(10)
                 }
                 .onChange(of: performanceHUD) { newValue in
                     set_performance_hud(mgr.sbProc, Int32(newValue))
@@ -202,10 +202,10 @@ struct RemoteView: View {
                     }
                 }
             } footer: {
-                Text("These call into SpringBoard via RemoteCall. Keep RemoteCall initialized while running them.")
+                Text("这些功能通过 RemoteCall 调用 SpringBoard。运行期间请保持 RemoteCall 已初始化。")
                 
                 if !mgr.rcready {
-                    Text("RemoteCall is not initialized. How are you here?")
+                    Text("RemoteCall 尚未初始化。你怎么到这里的？")
                 }
             }
             .disabled(!mgr.rcready || running)
@@ -225,7 +225,7 @@ struct RemoteView: View {
                         }
                     } label: {
                         HStack {
-                            Text("Overwrite eligibility (one time setup)")
+                            Text("覆盖资格（一次性设置）")
                             if let state = mgr.eligibilitystate {
                                 Spacer()
                                 if state {
@@ -290,7 +290,7 @@ struct RemoteView: View {
                                 Spacer()
                                 Text("\(Int((mgr.eu1progress + mgr.eu2progress)/2 * 100))%")
                             } else {
-                                Text("Enable Spoof EU Region")
+                                Text("启用欧盟地区伪装")
                                 Spacer()
                                 if mgr.eu1progress + mgr.eu2progress == 2 {
                                     Image(systemName: "checkmark.circle")
@@ -304,7 +304,7 @@ struct RemoteView: View {
                     }
                     .disabled(mgr.eu1running || mgr.eu2running || mgr.eu1progress+mgr.eu2progress == 2)
                 } footer: {
-                    Text("Enables installing of EU/Japan Marketplace apps.")
+                    Text("允许安装欧盟/日本应用市场应用。")
                 }
                 .disabled(isdebugged() || mgr.rcrunning || !mgr.rcready)
             }
@@ -320,7 +320,7 @@ struct RemoteView: View {
                         mgr.logmsg("(rc) youtube remote call failed")
                     }
                 } label: {
-                    Text("Generic Youtube Tweaks")
+                    Text("通用 YouTube 插件")
                 }
             }
             
@@ -328,19 +328,19 @@ struct RemoteView: View {
                 Button {
                     _ = mgr.rccall(name: "exit", args: [0], timeout: 100)
                 } label: {
-                    Text("Respring")
+                    Text("注销")
                 }
             } header: {
-                Text("Tools")
+                Text("工具")
             }
             
             Section {
-                TextField("Process name", text: $customProcessName)
+                TextField("进程名称", text: $customProcessName)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
 
                 HStack {
-                    TextField("Function (symbol or 0xaddr)", text: $customFunctionName)
+                    TextField("函数（符号或 0x 地址）", text: $customFunctionName)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .lineLimit(1)
@@ -355,7 +355,7 @@ struct RemoteView: View {
 
                 Stepper(value: $customTimeoutMs, in: 10...5000, step: 10) {
                     HStack {
-                        Text("Timeout")
+                        Text("超时")
                         Spacer()
                         Text("\(customTimeoutMs) ms")
                             .foregroundColor(.secondary)
@@ -363,10 +363,10 @@ struct RemoteView: View {
                     }
                 }
 
-                Toggle("MIG filter bypass", isOn: $customMigBypass)
+                Toggle("MIG 过滤绕过", isOn: $customMigBypass)
 
                 Button {
-                    run("Custom RemoteCall \(customProcessName):\(customFunctionName)") {
+                    run("自定义 RemoteCall \(customProcessName):\(customFunctionName)") {
                         let process = customProcessName.trimmingCharacters(in: .whitespacesAndNewlines)
                         let function = customFunctionName.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !process.isEmpty else { return "custom: missing process name" }
@@ -414,7 +414,7 @@ struct RemoteView: View {
                         self.customLastResult = msg
                     }
                 } label: {
-                    Text("Call")
+                    Text("调用")
                 }
 
                 if !customLastResult.isEmpty {
@@ -424,9 +424,9 @@ struct RemoteView: View {
                         .textSelection(.enabled)
                 }
             } header: {
-                Text("Custom RemoteCall")
+                Text("自定义 RemoteCall")
             } footer: {
-                Text("Calls a symbol (via dlsym) or an absolute address. Numeric args are passed as x0-x7 then stack.")
+                Text("通过 dlsym 调用符号或绝对地址。数值参数先通过 x0-x7 传递，其余通过栈传递。")
             }
             .disabled(!mgr.rcready || running)
 
@@ -446,7 +446,7 @@ struct RemoteView: View {
                         Text("Duy Tran")
                             .font(.headline)
                         
-                        Text("Responsible for most things related to remotecall.")
+                        Text("负责与 RemoteCall 相关的大部分工作。")
                             .font(.subheadline)
                             .foregroundColor(Color.secondary)
                     }
@@ -475,7 +475,7 @@ struct RemoteView: View {
                         Text("0xjf")
                             .font(.headline)
                         
-                        Text("Powercuff and SBCustomizer")
+                        Text("Powercuff 和 SBCustomizer")
                             .font(.subheadline)
                             .foregroundColor(Color.secondary)
                     }
@@ -501,10 +501,10 @@ struct RemoteView: View {
                     .clipShape(Circle())
                     
                     VStack(alignment: .leading) {
-                        Text("Scream")
+                        Text("尖叫")
                             .font(.headline)
                         
-                        Text("Fixed Hide Icon Labels")
+                        Text("修复隐藏图标标签")
                             .font(.subheadline)
                             .foregroundColor(Color.secondary)
                     }
@@ -518,10 +518,10 @@ struct RemoteView: View {
                     }
                 }
             } header: {
-                Text("Credits")
+                Text("致谢")
             }
         }
-        .navigationTitle(Text("Tweaks"))
+        .navigationTitle(Text("插件"))
         .onDisappear {
             if freakyrunning, let proc = mgr.sbProc {
                 stopfreakydog(proc)
@@ -551,7 +551,7 @@ struct RemoteView: View {
         let lowercased = result.lowercased()
         return lowercased.contains("-> -1") ||
             lowercased.contains("-> failed") ||
-            lowercased.contains(": failed") ||
+            lowercased.contains("：失败") ||
             lowercased.contains("failed to")
     }
 

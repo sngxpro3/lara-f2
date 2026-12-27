@@ -1,3 +1,5 @@
+> **简体中文汉化版**：基于 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2) v1.0.11，仅翻译界面文字，未改动内核利用逻辑。
+
 <div align="center">
   <img src="lara.png" alt="lara" width="180">
   <h1>lara — ANE F2 fork</h1>

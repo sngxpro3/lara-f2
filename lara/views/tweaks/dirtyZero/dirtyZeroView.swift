@@ -15,14 +15,14 @@ struct dirtyZeroView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"), footer: Text("All tweaks are done in memory, so if something goes wrong, please reboot your device. Made with love by [jailbreak.party](https://jailbreak.party). This section of tweaks is also available as a [seperate app!](https://github.com/jailbreakdotparty/dirtyZero)")) {
-                    Button("Apply Tweaks", action: {
+                Section(header: HeaderLabel(text: "操作", icon: "wrench.and.screwdriver"), footer: Text("所有插件均在内存中完成，如出现问题，请重启设备。由 [jailbreak.party](https://jailbreak.party) 用心制作。本节插件也可作为[独立应用！](https://github.com/jailbreakdotparty/dirtyZero)使用。")) {
+                    Button("应用调整项", action: {
                         applyTweaks()
                     })
-                    Button("Respring", action: {
+                    Button("注销", action: {
                         mgr.respring()
                     })
-                    Toggle("Enable Risky Tweaks", isOn: $enableRiskyTweaks)
+                    Toggle("启用高风险调整项", isOn: $enableRiskyTweaks)
                 }
                 
                 ListedTweaksSection
@@ -33,7 +33,7 @@ struct dirtyZeroView: View {
     
     private var ListedTweaksSection: some View {
         ForEach($tweakArray) { $section in
-            if (section.name == "Risky Tweaks" && enableRiskyTweaks) || section.name != "Risky Tweaks" {
+            if (section.name == "高风险插件" && enableRiskyTweaks) || section.name != "高风险插件" {
                 Section(header: HeaderDropdown(text: section.name, icon: section.icon, isExpanded: $section.isExpanded, useItemCount: true, itemCount: section.tweaks.count)) {
                     if section.isExpanded {
                         ForEach($section.tweaks) { $tweak in
@@ -56,7 +56,7 @@ struct dirtyZeroView: View {
             }
         }
         
-        Alertinator.shared.alert(title: "Attempted to apply all tweaks!", body: "Please respring your device to see any changes. Zeroing files with kernel R/W is finicky, so you may have to apply multiple times!", actionLabel: "Respring", action: {
+        Alertinator.shared.alert(title: "已尝试应用所有插件！", body: "请注销（Respring）设备以查看更改。用内核 R/W 将文件清零并不稳定，你可能需要多次应用！", actionLabel: "注销", action: {
             mgr.respring()
         })
     }

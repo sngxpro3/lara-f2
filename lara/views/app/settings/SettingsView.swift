@@ -53,12 +53,12 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "About", icon: "info.circle")) {
+                Section(header: HeaderLabel(text: "关于", icon: "info.circle")) {
                     AppInfoCell()
-                    NavigationLink("Credits", destination: CreditsView())
+                    NavigationLink("致谢", destination: CreditsView())
                 }
                 
-                Section(header: HeaderLabel(text: "Exploit", icon: "ant")) {
+                Section(header: HeaderLabel(text: "漏洞利用", icon: "ant")) {
                     Picker("", selection: $selectedMethod) {
                         ForEach(method.allCases, id: \.self) { method in
                             Text(method.rawValue).tag(method)
@@ -66,7 +66,7 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     
-                    NavigationLink("Modify Offsets", destination: OffsetManagementView())
+                    NavigationLink("修改偏移量", destination: OffsetManagementView())
                 }
                 
                 // kernelcache
@@ -97,12 +97,12 @@ struct SettingsView: View {
                         } label: {
                             if dlingkcache {
                                 HStack {
-                                    Text("Fetching Kernelcache...")
+                                    Text("正在获取 Kernelcache...")
                                     Spacer()
                                     ProgressView()
                                 }
                             } else {
-                                Text("Fetch Kernelcache")
+                                Text("获取 Kernelcache")
                             }
                         }
                         .disabled(dlingkcache || !mgr.dsready)
@@ -114,15 +114,15 @@ struct SettingsView: View {
                                 Image(systemName: "info.circle")
                             }
                         }) {
-                            Button("Import Kernelcache", action: {
+                            Button("导入 Kernelcache", action: {
                                 guard !importingkcache else { return }
                                 showkcacheimport = true
                             })
                             .disabled(dlingkcache || importingkcache)
                         }
                     } else {
-                        Button("Remove Kernelcache", action: {
-                            Alertinator.shared.alert(title: "Clear Kernelcache Data?", body: "This will delete all kernelcache data and remove saved offsets. You will have to refetch the data to use lara again.", actionLabel: "Confirm", action: {
+                        Button("删除 Kernelcache", action: {
+                            Alertinator.shared.alert(title: "清除 Kernelcache 数据？", body: "这将删除所有 Kernelcache 数据并移除已保存的偏移量。你需要重新获取数据才能再次使用 lara。", actionLabel: "确认", action: {
                                 clearKcacheData()
                             })
                         })
@@ -132,9 +132,9 @@ struct SettingsView: View {
                     HeaderLabel(text: "Kernelcache", icon: "cpu")
                 } footer: {
                     if (!mgr.hasOffsets && (!mgr.dsready || (!mgr.vfsready && !mgr.sbxready))) {
-                        Text("NOTE: You will have to click \"Run Exploit\" before you can fetch kernelcache.\n\nDeleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
+                        Text("注意：获取 Kernelcache 前必须先点按\"运行漏洞利用\"。\n\n删除并重新获取 Kernelcache 可能解决一些问题。在提交 GitHub Issue 或到我们的 [Discord](https://discord.gg/gw8PcRF3Jr) 服务器寻求支持前，请先尝试此操作。")
                     } else {
-                        Text("Deleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
+                        Text("删除并重新获取 kernelcache 可能修复一些问题。在提交 GitHub Issue 或在我们的 [Discord](https://discord.gg/gw8PcRF3Jr) 服务器寻求支持之前，请先尝试此操作。")
                     }
                 }
                 
@@ -142,31 +142,31 @@ struct SettingsView: View {
                 if showkcachetips {
                     Section {
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("How to obtain a kernelcache (macOS)")
+                            Text("如何获取 kernelcache（macOS）")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundColor(.primary)
                             
-                            Text("1. Download the IPSW tool for your device.")
+                            Text("1. 为你的设备下载 IPSW 工具。")
                             Link("https://github.com/blacktop/ipsw/releases",
                                  destination: URL(string: "https://github.com/blacktop/ipsw/releases")!)
                             
-                            Text("2. Extract the archive.")
-                            Text("3. Open Terminal.")
-                            Text("4. Navigate to the extracted folder:")
+                            Text("2. 解压归档文件。")
+                            Text("3. 打开“终端”。")
+                            Text("4. 前往解压后的文件夹：")
                             Text("cd /path/to/ipsw_3.1.671_something_something/")
                                 .font(.system(.caption2, design: .monospaced))
                                 .textSelection(.enabled)
                                 .foregroundColor(.primary)
                             
-                            Text("5. Extract the kernel:")
+                            Text("5. 提取内核：")
                             Text("./ipsw extract --kernel [drag your ipsw here]")
                                 .font(.system(.caption2, design: .monospaced))
                                 .textSelection(.enabled)
                                 .foregroundColor(.primary)
                             
-                            Text("6. Get the kernelcache file.")
-                            Text("7. Transfer the kernelcache to your iCloud or iPhone.")
-                            Text("8. Tap the button above and select the kernelcache, for example kernelcache.release.iPhone14,3.")
+                            Text("6. 获取 kernelcache 文件。")
+                            Text("7. 将 kernelcache 传输到你的 iCloud 或 iPhone。")
+                            Text("8. 点按上方按钮并选择 Kernelcache，例如 kernelcache.release.iPhone14,3。")
                         }
                         .font(.caption)
                         .foregroundColor(.secondary)
@@ -174,8 +174,8 @@ struct SettingsView: View {
                     }
                 }
                 
-                Section(header: HeaderLabel(text: "App", icon: "gearshape"), footer: Text("If keep alive is enabled, the app will continue running even if it is minimized.")) {
-                    Toggle("Keep Alive", isOn: $keepAlive)
+                Section(header: HeaderLabel(text: "应用", icon: "gearshape"), footer: Text("如果启用保活，应用即使被最小化也会继续运行。")) {
+                    Toggle("保持活跃", isOn: $keepAlive)
                         .onChange(of: keepAlive) { _ in
                             if keepAlive {
                                 if !kaenabled { toggleka() }
@@ -183,8 +183,8 @@ struct SettingsView: View {
                                 if kaenabled { toggleka() }
                             }
                         }
-                    Toggle("Disable Log Dividers", isOn: $loggerNoBS)
-                    Picker("Logs Display", selection: $selectedlogdisplaymode) {
+                    Toggle("禁用日志分隔线", isOn: $loggerNoBS)
+                    Picker("日志显示", selection: $selectedlogdisplaymode) {
                         ForEach(logsdisplaymode.allCases, id: \.self) { mode in
                             Text(mode.rawValue).tag(mode)
                         }
@@ -192,31 +192,31 @@ struct SettingsView: View {
                     .pickerStyle(.menu)
                 }
                 
-                Section(header: HeaderLabel(text: "File Manager", icon: "folder"), footer: Text("Display Mode lets you change the way app folders get displayed in the file manager.")) {
-                    Picker("Display Mode", selection: $selectedFMAppsDisplayMode) {
+                Section(header: HeaderLabel(text: "文件管理器", icon: "folder"), footer: Text("显示模式可更改应用文件夹在文件管理器中的显示方式。")) {
+                    Picker("显示模式", selection: $selectedFMAppsDisplayMode) {
                         ForEach(fmAppsDisplayMode.allCases, id: \.self) { mode in
                             Text(mode.rawValue).tag(mode)
                         }
                     }
                     .pickerStyle(.menu)
-                    Toggle("Recursive Search in File Manager", isOn: $fmRecursiveSearch)
-                    Toggle("Show File Manager in Tabs", isOn: $showFMInTabs)
+                    Toggle("在文件管理器中递归搜索", isOn: $fmRecursiveSearch)
+                    Toggle("在标签页中显示文件管理器", isOn: $showFMInTabs)
                 }
                 
                 #if !DISABLE_REMOTECALL
                 Section(header: HeaderLabel(text: "RemoteCall", icon: "syringe")) {
-                    Toggle("Stash KRW primitives", isOn: $stashKRW)
+                    Toggle("暂存 KRW 原语", isOn: $stashKRW)
                         .onChange(of: stashKRW) { enabled in
                             if enabled && isIOS16() {
                                 Alertinator.shared.alert(
-                                    title: "iOS 16 Warning",
-                                    body: "Saving KRW on iOS 16 is currently unstable. If it fails, manually stash KRW a few more times."
+                                    title: "iOS 16 警告",
+                                    body: "在 iOS 16 上保存 KRW 目前不稳定。如果失败，请手动多保存几次 KRW。"
                                 )
                             }
                         }
                     if isIOS16() {
-                        Toggle("Keep SpringBoard RemoteCall alive in background", isOn: $keepSpringBoardRemoteCallAliveIOS16)
-                        Text("Warning: If Lara exits while RemoteCall is active, SpringBoard may respring.")
+                        Toggle("在后台保持 SpringBoard RemoteCall 保活", isOn: $keepSpringBoardRemoteCallAliveIOS16)
+                        Text("警告：如果 Lara 在 RemoteCall 活跃时退出，SpringBoard 可能会 Respring。")
                             .font(.footnote.weight(.semibold))
                             .foregroundColor(.red)
 
@@ -227,13 +227,13 @@ struct SettingsView: View {
                                 stashingKRWNow = false
                                 if success {
                                     Alertinator.shared.alert(
-                                        title: "KRW Stashed",
-                                        body: "KRW primitives were successfully stashed to launchd."
+                                        title: "KRW 已保存",
+                                        body: "KRW 原语已成功暂存到 launchd。"
                                     )
                                 } else {
-                                    let error = mgr.rcLastError ?? "Please try manually stashing KRW a few more times."
+                                    let error = mgr.rcLastError ?? "请再手动暂存 KRW 几次。"
                                     Alertinator.shared.alert(
-                                        title: "Failed to Stash KRW",
+                                        title: "保存 KRW 失败",
                                         body: error
                                     )
                                 }
@@ -241,21 +241,21 @@ struct SettingsView: View {
                         } label: {
                             if stashingKRWNow {
                                 HStack {
-                                    Text("Stashing KRW to launchd...")
+                                    Text("正在将 KRW 暂存到 launchd...")
                                     Spacer()
                                     ProgressView()
                                 }
                             } else {
-                                Text("Stash KRW to launchd now")
+                                Text("立即将 KRW 暂存到 launchd")
                             }
                         }
                         .disabled(!mgr.dsready || mgr.rcrunning || stashingKRWNow)
                     }
-                    Toggle("Allow >10 dock icons", isOn: $rcDockUnlimited)
+                    Toggle("允许超过 10 个 Dock 图标", isOn: $rcDockUnlimited)
                 }
                 #endif
             }
-            .navigationTitle("Settings")
+            .navigationTitle("设置")
             .fileImporter(isPresented: $showkcacheimport, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
                 switch result {
                 case .success(let urls):
@@ -307,10 +307,10 @@ struct SettingsView: View {
         do {
             if fm.fileExists(atPath: kernelcacheDocPath.path) {
                 try fm.removeItem(at: kernelcacheDocPath)
-                mgr.logmsg("Deleted kernelcache from Documents")
+                mgr.logmsg("已从 Documents 删除 kernelcache")
             }
         } catch {
-            mgr.logmsg("Failed to delete kernelcache: \(error.localizedDescription)")
+            mgr.logmsg("删除 kernelcache 失败：\(error.localizedDescription)")
         }
         
         let tempPath = NSTemporaryDirectory()
@@ -324,11 +324,11 @@ struct SettingsView: View {
                     mgr.logmsg("Deleted temp kernelcache: \(file)")
                 }
             } catch {
-                mgr.logmsg("Failed to delete \(file): \(error.localizedDescription)")
+                mgr.logmsg("删除 \(file) 失败：\(error.localizedDescription)")
             }
         }
         
-        mgr.logmsg("Kernelcache data cleared")
+        mgr.logmsg("Kernelcache 数据已清除")
         mgr.hasOffsets = false
     }
 }

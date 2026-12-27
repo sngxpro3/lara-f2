@@ -40,25 +40,25 @@ struct WhitelistView: View {
                                 Text("Working...")
                             }
                         } else {
-                            Text("Refresh")
+                            Text("刷新")
                         }
                     }
                     .disabled(!mgr.sbxready || patching)
 
-                    Button("Patch (Empty Plist)") {
+                    Button("修补（空 Plist）") {
                         patchall()
                     }
                     .disabled(!mgr.sbxready || patching)
                 } header: {
-                    Text("Actions")
+                    Text("操作")
                 } footer: {
-                    Text("Overwrites MobileIdentityData blacklist files with an empty plist.")
+                    Text("用空 plist 覆盖 MobileIdentityData 黑名单文件。")
                 }
 
                 ForEach(files) { f in
                     Section {
                         ScrollView {
-                            Text(contents[f.path] ?? "(not loaded)")
+                            Text(contents[f.path] ?? "（未加载）")
                                 .font(.system(size: 13, design: .monospaced))
                                 .textSelection(.enabled)
                         }
@@ -70,9 +70,9 @@ struct WhitelistView: View {
                     }
                 }
             }
-            .navigationTitle("Whitelist")
-            .alert("Status", isPresented: .constant(status != nil)) {
-                Button("OK") { status = nil }
+            .navigationTitle("白名单")
+            .alert("状态", isPresented: .constant(status != nil)) {
+                Button("好") { status = nil }
             } message: {
                 Text(status ?? "")
             }
@@ -94,7 +94,7 @@ struct WhitelistView: View {
         var next: [String: String] = [:]
         for f in files {
             guard let data = sbxread(path: f.path, maxSize: 2 * 1024 * 1024) else {
-                next[f.path] = "(failed to read)"
+                next[f.path] = "（读取失败）"
                 continue
             }
             next[f.path] = render(data: data)
@@ -115,7 +115,7 @@ struct WhitelistView: View {
             format: .xml,
             options: 0
         ) else {
-            status = "failed to build empty plist"
+            status = "构建空 Plist 失败"
             return
         }
 
@@ -129,7 +129,7 @@ struct WhitelistView: View {
         }
 
         if failures.isEmpty {
-            status = "Patched all files!"
+            status = "已修补所有文件！"
         } else {
             status = "Failed to patch: \(failures.joined(separator: ", "))"
         }
@@ -170,7 +170,7 @@ struct WhitelistView: View {
 
     private func vfsfallback(path: String, data: Data, reason: String) -> String {
         guard mgr.vfsready else {
-            return reason + " | vfs not ready"
+            return reason + " | VFS 未就绪"
         }
         let ok = mgr.vfsoverwritewithdata(target: path, data: data)
         return ok ? "ok (vfs overwrite)" : reason + " | vfs overwrite failed"
@@ -190,7 +190,7 @@ struct WhitelistView: View {
         let maxBytes = min(data.count, 4096)
         let hex = data.prefix(maxBytes).map { String(format: "%02x", $0) }.joined(separator: " ")
         if data.count > maxBytes {
-            return hex + "\n... (\(data.count) bytes total)"
+            return hex + "\n...（共 \(data.count) 字节）"
         }
         return hex
     }

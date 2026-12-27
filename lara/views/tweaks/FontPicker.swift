@@ -46,7 +46,7 @@ struct FontPicker: View {
             List {
                 Section {
                     if repostore.repos.isEmpty {
-                        Text("No repos added yet.")
+                        Text("尚未添加任何源。")
                             .foregroundColor(.secondary)
                     }
                 }
@@ -83,13 +83,13 @@ struct FontPicker: View {
                                 repoemojirow(mgr: mgr, repo: repodata, emoji: emoji, repostore: repostore, emojipath: emojipath)
                             }
                         } header: {
-                            Text("Emojis — \(repodata.name)")
+                            Text("表情符号 — \(repodata.name)")
                         }
                     }
                 }
 	                
                 Section {
-                    Picker("Target Style", selection: $selectedTarget) {
+                    Picker("目标样式", selection: $selectedTarget) {
                         ForEach(styletarget.allCases, id: \.self) { target in
                             Text(target.rawValue).tag(target)
                         }
@@ -107,7 +107,7 @@ struct FontPicker: View {
                                     return
                                 }
                                 let success = mgr.vfsoverwritefromlocalpath(target: selectedTarget.path, source: font.path)
-                                success ? mgr.logmsg("font changed to \(font.name)") : mgr.logmsg("failed to change font")
+                                success ? mgr.logmsg("字体已更改为 \(font.name)") : mgr.logmsg("failed to change font")
                             } label: {
                                 Text(font.name)
                                     .font(viewfontfile(path: font.path, size: 17))
@@ -115,25 +115,25 @@ struct FontPicker: View {
                         }
                     }
                     
-                    Button("Import Font") {
+                    Button("导入字体") {
                         showimporter = true
                     }
                 } header: {
-                    Text("Settings")
+                    Text("设置")
                 } footer: {
-                    Text("Some custom fonts will not work for app icons and other stuff, some will not work at all. If you want them to work, patch your .ttf [here](https://neonmodder123.github.io/lara-font-patcher/).")
+                    Text("部分自定义字体无法用于应用图标等内容，有些甚至完全无法使用。如需使其可用，请在[此处](https://neonmodder123.github.io/lara-font-patcher/)修补你的 .ttf。")
                 }
                 
                 Section {
-                    Text(globallogger.logs.last ?? "No logs yet")
+                    Text(globallogger.logs.last ?? "暂无日志")
                         .font(.system(size: 13, design: .monospaced))
                     
-                    Button("Respring") {
+                    Button("注销") {
                         mgr.respring()
                     }
                 }
             }
-            .navigationTitle("Font Overwrite")
+            .navigationTitle("字体覆盖")
             .task {
                 await repostore.refreshrepos()
             }
@@ -182,7 +182,7 @@ struct FontPicker: View {
             }
 
         } catch {
-            print("font import failed:", error)
+            print("字体导入失败：", error)
         }
     }
 
@@ -313,7 +313,7 @@ struct repofontrow: View {
                     target: laramgr.fontpath,
                     source: localurl.path
                 )
-                success ? mgr.logmsg("font changed to \(font.name)") : mgr.logmsg("failed to change font")
+                success ? mgr.logmsg("字体已更改为 \(font.name)") : mgr.logmsg("failed to change font")
             } else {
                 Task {
                     await repostore.dlfont(font, repo: repo)
@@ -352,7 +352,7 @@ private struct repoemojirow: View {
             		return
         		}
                 let success = mgr.vfsoverwritefromlocalpath(target: emojipath, source: localurl.path)
-                success ? mgr.logmsg("emoji changed to \(emoji.name)") : mgr.logmsg("failed to change emojis")
+                success ? mgr.logmsg("emoji changed to \(emoji.name)") : mgr.logmsg("更改表情符号失败")
             } else {
                 Task { await repostore.dlemoji(emoji, repo: repo) }
             }
@@ -432,18 +432,18 @@ struct FontRepoView: View {
                                 Button(role: .destructive) {
                                     repostore.removerepo(repo.url)
                                 } label: {
-                                    Text("Remove")
+                                    Text("移除")
                                 }
                             }
                         }
                     }
                 } header: {
-                    Text("Repos")
+                    Text("软件源")
                 } footer: {
-                    Text("Make a repo by forking the [template repo](https://github.com/rooootdev/larafonts/) on GitHub and adding your custom fonts there.")
+                    Text("通过在 GitHub 上分叉[模板仓库](https://github.com/rooootdev/larafonts/)并在其中添加你的自定义字体来创建仓库。")
                 }
             }
-            .navigationTitle("Font Repos")
+            .navigationTitle("字体源")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -462,17 +462,17 @@ struct FontRepoView: View {
                     }
                 }
             }
-            .alert("Add Font Repo", isPresented: $showaddrepo) {
+            .alert("添加字体源", isPresented: $showaddrepo) {
                 TextField("URL:", text: $newrepourl)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                     .autocorrectionDisabled()
-                Button("Add") {
+                Button("添加") {
                     Task { await repostore.addrepo(newrepourl) }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("取消", role: .cancel) {}
             } message: {
-                Text("Example: \n\(defaultrepo)")
+                Text("示例：\n\(defaultrepo)")
             }
         }
     }
